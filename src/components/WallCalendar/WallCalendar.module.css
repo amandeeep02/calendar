@@ -526,14 +526,41 @@
   box-shadow: 0 14px 24px rgba(19, 35, 53, 0.08);
 }
 
-@media (max-width: 1024px) {
-  .card {
-    grid-template-columns: 1fr 1fr;
+@media (max-width: 768px) {
+  .bodyPanel {
+    padding: 30px 24px 40px;
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .heroImage {
-    height: 100%;
-    min-height: 620px;
+    height: 380px;
+  }
+
+  .monthHeader {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .monthTitleBlock {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .monthName {
+    font-size: 2.2rem;
+    padding-bottom: 4px;
+  }
+
+  .yearName {
+    font-size: 2.2rem;
+  }
+
+  .dayCell {
+    min-height: 48px;
   }
 }
 
@@ -543,30 +570,46 @@
   }
 
   .card {
-    grid-template-columns: 1fr;
-    border-radius: 24px;
+    margin: 14px auto;
   }
 
   .heroImage {
-    min-height: 280px;
     height: 280px;
   }
 
-  .bodyPanel {
-    padding: 20px 18px 24px;
+  .monthHeader {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .monthTitleBlock {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .monthName {
+    font-size: 2rem;
+    padding-bottom: 8px;
+  }
+
+  .yearName {
+    font-size: 2rem;
   }
 
   .monthNav {
-    grid-template-columns: auto 1fr auto;
+    justify-content: center;
   }
 
   .dayCell {
-    min-height: 62px;
+    min-height: 40px;
   }
 
   .rangeSummaryBadge {
-    border-radius: 24px;
-    align-items: start;
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 20px;
   }
 }
 
