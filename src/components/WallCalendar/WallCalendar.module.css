@@ -1,0 +1,629 @@
+.shell {
+  min-height: 100svh;
+  padding: 32px 20px;
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 20%, transparent), transparent 30%),
+    linear-gradient(180deg, var(--page-bg), var(--page-bg-soft));
+}
+
+.card {
+  width: min(100%, 750px);
+  margin: 40px auto;
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: visible;
+  position: relative;
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 8%;
+  right: 8%;
+  height: 24px;
+  z-index: 10;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent 14px,
+    rgba(60, 60, 60, 0.9) 14px,
+    rgba(20, 20, 20, 0.9) 17px,
+    rgba(150, 150, 150, 0.9) 18px,
+    rgba(60, 60, 60, 0.9) 21px,
+    transparent 21px,
+    transparent 32px
+  );
+}
+
+.heroPanel {
+  position: relative;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  overflow: hidden;
+  background: var(--surface-muted);
+}
+
+.heroButton {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.heroImage {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  animation: imageFade 400ms ease forwards;
+}
+
+.heroOverlay,
+.heroShapePrimary,
+.heroShapeSecondary {
+  display: none;
+}
+
+.heroControls {
+  padding: 20px 24px 24px;
+  display: grid;
+  gap: 10px;
+  background: var(--surface);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.urlLabel,
+.notesLabel,
+.monthCaption {
+  font-size: 0.77rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.notesLabel{
+  color: black;
+}
+.urlRow {
+  display: flex;
+  gap: 10px;
+}
+
+.urlInput,
+.applyButton,
+.navButton,
+.themeToggle,
+.dayCell,
+.clearRangeButton,
+.notesTextarea {
+  font: inherit;
+}
+
+.urlInput,
+.notesTextarea {
+  width: 100%;
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.urlInput {
+  padding: 14px 16px;
+}
+
+.applyButton,
+.themeToggle,
+.navButton {
+  border: 1px solid var(--surface-border);
+  background: var(--surface);
+  color: var(--text-primary);
+  border-radius: 999px;
+  transition:
+    transform 80ms ease-out,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.applyButton {
+  padding: 0 18px;
+  font-weight: 700;
+}
+
+.bodyPanel {
+  padding: 40px 50px 60px;
+  display: grid;
+  align-content: start;
+  gap: 30px;
+  background: var(--surface);
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  grid-template-columns: 240px 1fr;
+}
+
+.monthHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.monthTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.monthName {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 2.8rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1;
+  border-bottom: 3px solid var(--surface-border);
+  padding-bottom: 12px;
+}
+
+.yearName {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 3rem;
+  color: #333;
+  margin: 0;
+  line-height: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .yearName {
+    color: #ccc;
+  }
+}
+
+.monthNav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.monthTitle {
+  display: none;
+}
+
+.themeToggle {
+  padding: 8px 12px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  font-size: 0.8rem;
+}
+
+.navButton {
+  width: 46px;
+  height: 46px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+.calendarPanel {
+  display: grid;
+  gap: 12px;
+}
+
+.weekdayRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  padding: 0 2px;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.weekdayAccent {
+  color: #e63946;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.flipOut {
+  animation: flipOut 150ms ease forwards;
+}
+
+.flipIn {
+  animation: flipIn 150ms ease forwards;
+}
+
+.dayCell {
+  appearance: none;
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 6px;
+  position: relative;
+  min-width: 0;
+  transition:
+    transform 80ms ease-out,
+    box-shadow 80ms ease-out,
+    background-color 80ms ease-out;
+  outline: none;
+}
+
+.dayCell:hover {
+  transform: scale(1.05);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+  z-index: 2;
+}
+
+.dayCell:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  z-index: 3;
+}
+
+.dayCellInner {
+  height: 100%;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: inherit;
+}
+
+.dayCellTop {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+}
+
+.dayIndicators {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.eventContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px 4px;
+  text-align: left;
+}
+
+.eventPill {
+  background: color-mix(in srgb, var(--accent) 75%, transparent);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.streakStart {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  margin-right: -10px;
+  position: relative;
+  z-index: 1;
+}
+
+.streakEnd {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-left: -10px;
+  position: relative;
+  z-index: 1;
+}
+
+.streakMiddle {
+  border-radius: 0;
+  margin-left: -10px;
+  margin-right: -10px;
+  position: relative;
+  z-index: 1;
+}
+
+.eventMore {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  padding-left: 4px;
+  margin-top: 1px;
+}
+
+.dayNumber {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.todayMarker,
+.holidayDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+}
+
+.todayMarker {
+  background: var(--accent);
+}
+
+.holidayDot {
+  background: color-mix(in srgb, var(--accent) 64%, white);
+}
+
+.weekend .dayNumber {
+  color: #e63946;
+}
+
+.statusOtherMonth {
+  opacity: 0.3;
+}
+
+.statusToday {
+  color: var(--text-primary);
+  z-index: 3;
+}
+
+.statusToday .dayCellInner {
+  background: var(--surface-muted);
+}
+
+.statusInRange {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  animation: rangeIn 160ms ease forwards;
+  animation-delay: var(--range-delay);
+}
+
+.statusStart .dayCellInner,
+.statusEnd .dayCellInner {
+  background: var(--accent);
+  color: white;
+}
+
+.statusStart .eventPill,
+.statusEnd .eventPill {
+  background: white;
+  color: var(--accent);
+}
+
+.notesPanel {
+  position: relative;
+  border-radius: 20px;
+  border: 1px solid var(--surface-border);
+  background-color: #fcfcfc;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  grid-column: 1 / -1;
+}
+
+.notesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #ffcc00;
+  color: #9a7b00;
+  position: relative;
+  z-index: 2;
+}
+
+.notesHeader::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background-image: radial-gradient(circle at center 3px, rgba(0, 0, 0, 0.2) 2px, transparent 2.5px);
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+  z-index: 1;
+}
+
+.notesLabel {
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.notesCount {
+  opacity: 0.8;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.notesTextarea {
+  width: 100%;
+  min-height: 180px;
+  resize: vertical;
+  padding: 14px 20px;
+  line-height: 25px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 34px,
+    rgba(0, 0, 0, 0.08) 34px,
+    rgba(0, 0, 0, 0.08) 35px
+  );
+  background-attachment: local;
+  border: 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.notesTextarea:focus {
+  outline: none;
+}
+
+/* For dark mode adaptation, we could force the note to stay light (like real paper), 
+   but it's better to let --surface variables override if needed. 
+   Since the user wants specifically the yellow icon look, enforcing light text area is best. */
+
+.rangeSummaryBadge {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--text-primary);
+  transform-origin: center;
+  animation: badgeIn 180ms ease;
+  grid-column: 1 / -1;
+}
+
+.rangeSummaryBadge p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.clearRangeButton {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.applyButton:hover,
+.themeToggle:hover,
+.navButton:hover,
+.clearRangeButton:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--surface-border));
+  box-shadow: 0 14px 24px rgba(19, 35, 53, 0.08);
+}
+
+@media (max-width: 1024px) {
+  .card {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .heroImage {
+    height: 100%;
+    min-height: 620px;
+  }
+}
+
+@media (max-width: 639px) {
+  .shell {
+    padding: 14px;
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    border-radius: 24px;
+  }
+
+  .heroImage {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .bodyPanel {
+    padding: 20px 18px 24px;
+  }
+
+  .monthNav {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .dayCell {
+    min-height: 62px;
+  }
+
+  .rangeSummaryBadge {
+    border-radius: 24px;
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImage,
+  .calendarGrid,
+  .dayCell,
+  .statusInRange,
+  .rangeSummaryBadge {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes imageFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rangeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes badgeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes flipOut {
+  to {
+    transform: rotateY(90deg);
+    opacity: 0.55;
+  }
+}
+
+@keyframes flipIn {
+  from {
+    transform: rotateY(-90deg);
+    opacity: 0.55;
+  }
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --accent: #1e9bd7;
+  --auto-accent: #1e9bd7;
+  --page-bg: #eef4f8;
+  --page-bg-soft: #f8fbfd;
+  --surface: #ffffff;
+  --surface-muted: #edf3f7;
+  --surface-border: #d8e3eb;
+  --input-bg: rgba(255, 255, 255, 0.84);
+  --calendar-bg: linear-gradient(180deg, rgba(30, 155, 215, 0.08), rgba(255, 255, 255, 0.92));
+  --text-primary: #183347;
+  --text-muted: #6f8597;
+  --card-shadow: 0 36px 80px rgba(37, 70, 92, 0.14);
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  color: var(--text-primary);
+  background: var(--page-bg);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #0d1520;
+    --page-bg-soft: #131f2f;
+    --surface: #142334;
+    --surface-muted: #182b3f;
+    --surface-border: #28425e;
+    --input-bg: rgba(17, 31, 46, 0.92);
+    --calendar-bg: linear-gradient(180deg, rgba(30, 155, 215, 0.16), rgba(20, 35, 52, 0.96));
+    --text-primary: #ebf3f9;
+    --text-muted: #9cb5c8;
+    --card-shadow: 0 34px 70px rgba(0, 0, 0, 0.36);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
