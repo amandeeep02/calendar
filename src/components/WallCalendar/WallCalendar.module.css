@@ -167,8 +167,8 @@
 }
 
 .monthName {
-  font-family: var(--font-body);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: normal;
   font-size: 2.8rem;
   color: var(--accent);
   text-transform: uppercase;
@@ -179,8 +179,8 @@
 }
 
 .yearName {
-  font-family: var(--font-body);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: normal;
   font-size: 3rem;
   color: #333;
   margin: 0;
@@ -229,7 +229,8 @@
   gap: 0;
   padding: 0 2px;
   color: var(--text-muted);
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-weight: normal;
   font-size: 0.84rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -360,7 +361,8 @@
 }
 
 .dayNumber {
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-weight: normal;
   font-size: 1rem;
 }
 
